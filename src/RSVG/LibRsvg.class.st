@@ -1024,5 +1024,5 @@ LibRsvg >> win32LibraryName [
 
 	^ FFIWindowsLibraryFinder new
 		userPaths: #('./CIG/lib');
-		findLibrary: 'librsvg-2.dll'
+		findAnyLibrary: #('librsvg-2.dll' 'librsvg-2-2.dll')
 ]
