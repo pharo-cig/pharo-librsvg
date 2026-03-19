@@ -959,7 +959,7 @@ LibRsvg >> macLibraryName [
 
 	^ FFIMacLibraryFinder new
 		userPaths: #('./CIG/lib');
-		findLibrary: 'librsvg-2.dylib'
+		findLibrary: 'librsvg-2.2.dylib'
 ]
 
 { #category : 'accessing' }
