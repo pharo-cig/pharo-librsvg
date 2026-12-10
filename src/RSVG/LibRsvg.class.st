@@ -21,6 +21,9 @@ typedef bool Boolean;
 Class {
 	#name : 'LibRsvg',
 	#superclass : 'FFILibrary',
+	#instVars : [
+		'runner'
+	],
 	#pools : [
 		'RsvgConstants',
 		'RsvgTypedef'
@@ -965,9 +968,10 @@ LibRsvg >> macLibraryName [
 { #category : 'accessing' }
 LibRsvg >> runner [
 	
-	^ TFProcessLocalWorker new 
-		defaultWorker: TFSameThreadRunner uniqueInstance;
-		yourself
+	^ runner ifNil: [ 
+		runner := TFProcessLocalWorker new 
+			defaultWorker: TFSameThreadRunner uniqueInstance;
+			yourself ]
 ]
 
 { #category : 'public - rsvg' }
